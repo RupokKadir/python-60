@@ -46,7 +46,6 @@ def main():
         item_quantities.append(new_quantity)
         item_prices.append(unit_price)
 
-        # DONE should be here.
 
 
         line_amount = line_total(unit_price, new_quantity)

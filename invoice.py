@@ -54,7 +54,7 @@ def main():
     while index < len(item_names):
         print("Item:", item_names[index])
         print("Quantity:", item_quantities[index])
-        print(f"Price:, ${item_prices[index]:.2f}")
+        print(f"Price: ${item_prices[index]:.2f}")
         print("---")
         index += 1
 

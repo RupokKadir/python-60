@@ -1,0 +1,62 @@
+import random
+
+count = 0
+def roll_dice(sides):
+    random_dice =  random.randint(1, sides)
+    return random_dice
+for i in range(1000):
+    roll = roll_dice(6)
+    if roll > 6 or roll < 1:
+        count += 1
+print(count)
+
+def make_hero(name):
+    hero = {
+        "name": name,
+        "hp": 100,
+        "attack": 10,
+        "gold": 0,
+        "level": 1
+    }
+    return hero
+
+def level_up(hero):
+    hero["level"] += 1
+    hero["hp"] += 20
+    hero["attack"] += 5
+    return hero["level"]
+
+def show_stats(hero):
+    return (f"Name: {hero['name']}\nHP: {hero['hp']}\nAttack: {hero['attack']}\nGold: {hero['gold']}\nLevel: {hero['level']}")
+
+def attack(hero):
+    roll = roll_dice(6)
+    damage = hero["attack"] + roll
+    if roll == 1:          
+        return 0
+    elif roll == 6:        
+        return damage * 2
+    else:                    
+        return damage
+my_hero = make_hero("Zayan")
+for i in range(10):
+    print(attack(my_hero))
+
+def loot_drop():
+    loot = ["potion", "sword", "dragon egg"]
+    weights = [70, 25, 5]
+    item = random.choices(loot, weights)[0]
+    return item
+print(loot_drop())
+
+counter = 0
+for i in range(1000):
+    if loot_drop() == "dragon egg":
+        counter += 1
+print(counter)
+
+
+
+
+
+

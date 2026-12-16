@@ -88,3 +88,48 @@ def load_game():
     with open (SAVE_FILE, "r") as read_file:
         save_data = json.load(read_file)
         return save_data["hero"], save_data["bag"]
+
+#below is the actual logic
+
+def main():
+    print("Placeholder")
+    input_name = input("What is your name? ")
+    hero = make_hero(input_name)
+    enemy = {"name": "goblin", "hp": 60, "max_hp": 60}
+    bag = []
+    while True:
+        command = input("> ")
+        if command == "quit":
+            print("Game Ended")
+            break
+        elif command == "attack":
+            damage = attack(hero)
+            enemy["hp"] -= damage
+            print(f"You hit the goblin for {damage} damage.")
+            if enemy["hp"] <= 0:
+                print("You defeated the goblin!")
+                prize = loot_drop()
+                print(f"You won the prize for {prize}")
+                print(add_item(bag, prize))
+                print("enemy respawning....")
+                enemy["hp"] = enemy["max_hp"]
+            print(health_bar(enemy["hp"], enemy["max_hp"]))
+        elif command == "bag":
+            inventory = show_bag(bag)
+            print(inventory)
+        elif command == "stats":
+            stats = show_stats(hero)
+            print(stats)
+        elif command == "enemy":
+            enemy_stats = health_bar(enemy["hp"], enemy["max_hp"])
+            print(enemy_stats)
+        else:
+            print("Placeholder error") # Don't we need to try and except?
+main()
+
+def heal(hero, bag):
+    
+
+
+
+
